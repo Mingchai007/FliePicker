@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FliePicker.MainPage">
+
+
+
+    <ScrollView>
+        <VerticalStackLayout>
+            
+
+            <Border BackgroundColor="Blue">
+                <Label Text="File Picker Demo!" HorizontalTextAlignment="Center"
+                    TextColor="White" FontSize="24" />
+            </Border>
+
+            <StackLayout Spacing="5" Margin="5,0,5,0">
+                <Button x:Name="btnPickerImage" Text="Pick Image" Clicked="btnPickerImage_Clicked" />
+                <Image x:Name="resultImage" HeightRequest="150" />
+                <Button x:Name="btnPickerImages" Text="Pick Images" Clicked="btnPickerImages_Clicked" />
+                <CollectionView x:Name="cvImages">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Image Source="{Binding .}" HeightRequest= "200" WidthRequest= "200" />
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+                <Button x:Name="btnSaveImage" Text="Save Image" Clicked="btnSaveImage_Clicked" />
+
+            </StackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
